@@ -1,0 +1,52 @@
+{
+  "_meta": {
+    "standard_id": "cadr",
+    "label": "College Academic Distribution Requirements (WA public 4-year admission)",
+    "source": "WSAC CADR document, effective 2022-08-01",
+    "_note": "Districts mark CADR-eligible courses with a 'B' designation on the WA transcript."
+  },
+  "total_credits_required": null,
+  "admission_gpa_min": 2.0,
+
+  "buckets": [
+    { "id": "english", "label": "English", "display_abbrev": "Eng", "credits_required": 4.0, "subject_codes": ["01"], "flexible": false,
+      "rules": { "min_college_prep_credits": 3.0, "esl_counts_as_elective_only": true },
+      "excludes": ["remedial", "acting", "basic English skills", "developmental reading", "library", "newspaper", "vocabulary", "yearbook"] },
+
+    { "id": "math", "label": "Mathematics", "display_abbrev": "Math", "credits_required": 3.0, "subject_codes": ["02"], "flexible": false,
+      "rules": { "through": "Algebra II or Integrated Math III", "sequence": ["Algebra I", "Geometry", "Algebra II"], "integrated_alt": ["Integrated I", "Integrated II", "Integrated III"] },
+      "hint": "Sequence: Algebra 1 + Geometry + Algebra 2, OR Integrated Math 1, 2, 3",
+      "excludes": ["statistics", "computer science", "logic", "bridge to college math"],
+      "_note": "Math beyond Algebra II / Integrated III also satisfies senior_quant." },
+
+    { "id": "senior_quant", "label": "Senior-year math-based quantitative course", "display_abbrev": "SrQuant", "credits_required": 1.0, "flexible": false,
+      "accepts": ["math at or beyond the 3 required credits", "quantitative course (statistics, applied math, math-based CTE)", "algebra-based science (chem, physics, APES)", "AP Computer Science A", "Bridge to College mathematics"],
+      "_note": "Algebra-based science taken senior year double-counts as science + senior_quant. Math beyond Alg II earned any year also satisfies this." },
+
+    { "id": "science", "label": "Science", "display_abbrev": "Sci", "credits_required": 3.0, "subject_codes": ["03"], "flexible": false,
+      "rules": { "min_lab_credits": 2.0, "min_algebra_based_credits": 1.0, "min_bio_chem_physics_credits": 1.0 } },
+
+    { "id": "world_language", "label": "World language", "display_abbrev": "WL", "credits_required": 2.0, "subject_codes": ["24"], "flexible": false,
+      "rules": { "same_language": true, "proficiency_waiver": true, "middle_school_hs_level_ok": true, "asl_and_native_american_ok": true },
+      "hint": "2 units, same language",
+      "excludes": ["other forms of sign language", "computer languages"] },
+
+    { "id": "social_science", "label": "Social science", "display_abbrev": "SS", "credits_required": 3.0, "subject_codes": ["04"], "flexible": false,
+      "hint": "Not accepted: religion, consumer econ, student government, community service",
+      "excludes": ["religion", "consumer economics", "student government", "community service"] },
+
+    { "id": "arts", "label": "Arts", "display_abbrev": "Art", "credits_required": 1.0, "subject_codes": ["05"], "flexible": false,
+      "rules": { "accepts_surplus_from_other_cadr_subjects": 1.0, "uw_wwu_half_must_be_fine_visual_performing": true },
+      "hint": "Not accepted: architecture, color guard, creative writing, drafting, drill/dance team, fashion/interior design, sewing, speech, web design, woodworking, yearbook",
+      "_note": "Met by 1 credit fine/visual/performing OR 1 credit beyond the minimum in any other CADR subject. Non-issue at Summit since art classes are 2.0 credits." }
+  ],
+
+  "non_credit_requirements": [],
+
+  "waivers": [
+    { "id": "world_language_proficiency", "label": "World language proficiency", "applies_to": "world_language",
+      "credit_by_level": { "novice_mid": 1, "novice_high": 2, "intermediate_low": 3, "intermediate_mid_plus": 4 } }
+  ],
+
+  "college_equivalents": { "quarter_credits_per_cadr": 5, "semester_credits_per_cadr": 3 }
+}

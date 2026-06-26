@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Build output (the packaged app is shipped as a GitHub Release asset, not committed)
+dist/
+build/
+*.exe
+*.zip
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets / logs
+.env
+*.log
+
+# Student data / PII — NEVER commit transcripts, generated plans, or screenshots that
+# may contain real student data. (The blank Word template below is explicitly kept.)
+*.pdf
+*.docx
+!assets/wa_grad_template.docx
+docs/*.png
+docs/*.jpg

@@ -1,0 +1,94 @@
+{
+  "_meta": {
+    "label": "Summit Public Schools (WA) course catalog",
+    "_note": "full_title is for internal matching; display_abbrev is what the UI shows. 'satisfies' lists bucket ids per standard. Conditional double-counts are described in 'satisfies_notes'. Credit values can be overridden per transcript row.",
+    "_review": "User to confirm/extend. CA/WA differences are intentional (NGSS science names, 2-credit art, Mentor SDL elective, CTE + Health/Fitness requirements)."
+  },
+
+  "state_code_subject_map": {
+    "01": "english", "02": "math", "03": "science", "04": "social_studies",
+    "05": "arts", "08": "health_fitness", "22": "cte", "24": "world_language"
+  },
+
+  "designation_key": {
+    "A": "Advanced Placement", "B": "CADR", "C": "College in the HS", "H": "Honors Option",
+    "I": "Intl Baccalaureate", "K": "Cambridge", "L": "Local Comp Test", "N": "National Comp Test",
+    "Q": "Quantitative", "R": "Running Start", "S": "Science Lab", "T": "CTE Dual Credit (Tech Prep)", "Z": "Non-Instructional"
+  },
+
+  "courses": [
+    { "full_title": "English 9", "display_abbrev": "Eng 9", "subject": "english", "state_code": "01", "credits": 1.0,
+      "flags": ["college_prep"], "satisfies": { "wa_minimum": ["english"], "cadr": ["english"] } },
+    { "full_title": "English 10", "display_abbrev": "Eng 10", "subject": "english", "state_code": "01", "credits": 1.0,
+      "flags": ["college_prep"], "satisfies": { "wa_minimum": ["english"], "cadr": ["english"] } },
+    { "full_title": "AP English Language", "display_abbrev": "AP Lang", "subject": "english", "state_code": "01", "credits": 1.0,
+      "flags": ["ap", "college_prep"], "satisfies": { "wa_minimum": ["english"], "cadr": ["english"] } },
+    { "full_title": "AP English Literature", "display_abbrev": "AP Lit", "subject": "english", "state_code": "01", "credits": 1.0,
+      "flags": ["ap", "college_prep"], "satisfies": { "wa_minimum": ["english"], "cadr": ["english"] } },
+
+    { "full_title": "Math I", "display_abbrev": "Math I", "subject": "math", "state_code": "02", "credits": 1.0,
+      "flags": [], "satisfies": { "wa_minimum": ["math"], "cadr": ["math"] } },
+    { "full_title": "Math II", "display_abbrev": "Math II", "subject": "math", "state_code": "02", "credits": 1.0,
+      "flags": [], "satisfies": { "wa_minimum": ["math"], "cadr": ["math"] } },
+    { "full_title": "Math III", "display_abbrev": "Math III", "subject": "math", "state_code": "02", "credits": 1.0,
+      "flags": ["alg2_level"], "satisfies": { "wa_minimum": ["math"], "cadr": ["math"] },
+      "satisfies_notes": "Math III = Algebra II level; completes the CADR math sequence." },
+    { "full_title": "AP Calculus", "display_abbrev": "AP Calc", "subject": "math", "state_code": "02", "credits": 1.0,
+      "flags": ["ap", "beyond_alg2"], "satisfies": { "wa_minimum": ["math", "electives"], "cadr": ["math"] },
+      "double_counts": { "cadr": ["senior_quant"] },
+      "satisfies_notes": "Beyond Alg II → satisfies CADR math AND senior_quant simultaneously." },
+    { "full_title": "AP Statistics", "display_abbrev": "AP Stats", "subject": "math", "state_code": "02", "credits": 1.0,
+      "flags": ["ap", "quantitative"], "satisfies": { "wa_minimum": ["math", "electives"], "cadr": ["senior_quant"] },
+      "satisfies_notes": "Statistics is NOT accepted for the 3 core CADR math credits, but IS a valid senior_quant course." },
+
+    { "full_title": "Living Earth", "display_abbrev": "Bio", "subject": "science", "state_code": "03", "credits": 1.0,
+      "flags": ["lab", "bio_chem_physics"], "satisfies": { "wa_minimum": ["science"], "cadr": ["science"] },
+      "satisfies_notes": "Living Earth = Biology." },
+    { "full_title": "Physics in the Universe", "display_abbrev": "Phys", "subject": "science", "state_code": "03", "credits": 1.0,
+      "flags": ["lab", "algebra_based", "bio_chem_physics"], "satisfies": { "wa_minimum": ["science"], "cadr": ["science"] },
+      "satisfies_notes": "Physics in the Universe = Physics. Algebra-based → senior_quant if taken senior year." },
+    { "full_title": "Chemistry in the Earth System", "display_abbrev": "Chem", "subject": "science", "state_code": "03", "credits": 1.0,
+      "flags": ["lab", "algebra_based", "bio_chem_physics"], "satisfies": { "wa_minimum": ["science"], "cadr": ["science"] },
+      "satisfies_notes": "Chemistry in the Earth System = Chemistry. Algebra-based → senior_quant if taken senior year." },
+    { "full_title": "AP Environmental Science", "display_abbrev": "APES", "subject": "science", "state_code": "03", "credits": 1.0,
+      "flags": ["lab", "algebra_based", "ap"], "satisfies": { "wa_minimum": ["science", "electives"], "cadr": ["science"] },
+      "double_counts": { "wa_minimum": ["cte"], "cadr": ["senior_quant"] },
+      "satisfies_notes": "DOUBLE-COUNT. WA: always fills CTE; primary fills science, or spills to elective if Living Earth/Physics/Chemistry already cover science. CADR: science + senior_quant (senior year). OPEN: is APES 1 or 2 credits? Observed 1.0." },
+
+    { "full_title": "Modern World I", "display_abbrev": "MW I", "subject": "social_studies", "state_code": "04", "credits": 1.0,
+      "flags": [], "satisfies": { "wa_minimum": ["world_history", "ss_elective"], "cadr": ["social_science"] } },
+    { "full_title": "Modern World II", "display_abbrev": "MW II", "subject": "social_studies", "state_code": "04", "credits": 1.0,
+      "flags": [], "satisfies": { "wa_minimum": ["world_history", "ss_elective"], "cadr": ["social_science"] } },
+    { "full_title": "AP US History", "display_abbrev": "APUSH", "subject": "social_studies", "state_code": "04", "credits": 1.0,
+      "flags": ["ap"], "satisfies": { "wa_minimum": ["us_history"], "cadr": ["social_science"] } },
+    { "full_title": "AP US Government and Politics", "display_abbrev": "AP Gov", "subject": "social_studies", "state_code": "04", "credits": 1.0,
+      "flags": ["ap"], "satisfies": { "wa_minimum": ["civics", "ss_elective"], "cadr": ["social_science"] } },
+
+    { "full_title": "Spanish 1", "display_abbrev": "Span 1", "subject": "world_language", "state_code": "24", "credits": 1.0,
+      "language": "spanish", "flags": [], "satisfies": { "wa_minimum": ["world_language"], "cadr": ["world_language"] } },
+    { "full_title": "Spanish 2", "display_abbrev": "Span 2", "subject": "world_language", "state_code": "24", "credits": 1.0,
+      "language": "spanish", "flags": [], "satisfies": { "wa_minimum": ["world_language"], "cadr": ["world_language"] } },
+    { "full_title": "Spanish 3", "display_abbrev": "Span 3", "subject": "world_language", "state_code": "24", "credits": 1.0,
+      "language": "spanish", "flags": [], "satisfies": { "wa_minimum": ["world_language", "electives"], "cadr": ["world_language"] } },
+    { "full_title": "AP Spanish", "display_abbrev": "AP Span", "subject": "world_language", "state_code": "24", "credits": 1.0,
+      "language": "spanish", "flags": ["ap"], "satisfies": { "wa_minimum": ["world_language", "electives"], "cadr": ["world_language"] } },
+
+    { "full_title": "Animation", "display_abbrev": "Anim", "subject": "arts", "state_code": "05", "credits": 2.0,
+      "flags": ["fine_visual_performing"], "satisfies": { "wa_minimum": ["arts"], "cadr": ["arts"] },
+      "satisfies_notes": "1-year art class worth 2.0 credits." },
+    { "full_title": "Art & Design", "display_abbrev": "Art&Des", "subject": "arts", "state_code": "05", "credits": 2.0,
+      "flags": ["fine_visual_performing"], "satisfies": { "wa_minimum": ["arts"], "cadr": ["arts"] },
+      "satisfies_notes": "1-year art class worth 2.0 credits." },
+
+    { "full_title": "Health", "display_abbrev": "Health", "subject": "health_fitness", "state_code": "08", "credits": 0.5,
+      "flags": ["async", "not_in_capacity"], "satisfies": { "wa_minimum": ["health"], "cadr": [] },
+      "satisfies_notes": "Async self-paced tests, not a scheduled class; excluded from the 6-block capacity. Credit value varies (0.5–1.0)." },
+    { "full_title": "Physical Education", "display_abbrev": "PE", "subject": "health_fitness", "state_code": "08", "credits": 1.5,
+      "flags": ["expeditions", "not_in_capacity", "waiver_eligible"], "satisfies": { "wa_minimum": ["fitness"], "cadr": [] },
+      "satisfies_notes": "Earned during Expeditions, not the 6 academic blocks; excluded from capacity. Waiver-eligible in 0.5 increments." },
+
+    { "full_title": "Mentor SDL", "display_abbrev": "Mentor SDL", "subject": "cte", "state_code": "22", "credits": 1.0,
+      "flags": ["elective_credit", "not_in_capacity"], "satisfies": { "wa_minimum": ["electives"], "cadr": [] },
+      "satisfies_notes": "WA-only elective credit. Self-directed (not one of the 6 scheduled blocks) -> off-block, doesn't count toward the per-year class total. OPEN: application rules vary by year — confirm with Summit." }
+  ]
+}

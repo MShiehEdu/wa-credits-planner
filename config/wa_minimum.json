@@ -1,0 +1,64 @@
+{
+  "_meta": {
+    "standard_id": "wa_minimum",
+    "label": "Washington State Graduation (24-credit College & Career Ready framework)",
+    "applies_to": "Class of 2019 and beyond (assumed for all current students)",
+    "source": "WA SBE graduation-requirements pages + FAQs; cross-checked with Summit WA planning doc",
+    "_verify": "Confirm the Arts (2.0?) / World Language (2.0) / PPR credit split against SBE class-year pages and Summit policy."
+  },
+  "total_credits_required": 24.0,
+  "admission_gpa_min": null,
+
+  "buckets": [
+    { "id": "english", "label": "English", "display_abbrev": "Eng", "credits_required": 4.0, "subject_codes": ["01"], "flexible": false },
+
+    { "id": "math", "label": "Mathematics", "display_abbrev": "Math", "credits_required": 3.0, "subject_codes": ["02"], "flexible": false },
+
+    { "id": "science", "label": "Science", "display_abbrev": "Sci", "credits_required": 3.0, "subject_codes": ["03"], "flexible": false,
+      "rules": { "min_lab_credits": 2.0 } },
+
+    { "id": "social_studies", "label": "Social studies", "display_abbrev": "SS", "credits_required": 3.0, "subject_codes": ["04"], "flexible": false,
+      "sub_buckets": [
+        { "id": "us_history", "label": "US history", "credits_required": 1.0, "_note": "Often appears under a Gov-labeled course; spirit is US history." },
+        { "id": "world_history", "label": "World history", "credits_required": 0.5 },
+        { "id": "civics", "label": "Civics", "credits_required": 0.5, "_note": "Where Government content lives." },
+        { "id": "ss_elective", "label": "Social studies elective", "credits_required": 1.0, "_note": "Satisfied by excess world history / civics credit." }
+      ] },
+
+    { "id": "world_language", "label": "World language", "display_abbrev": "WL", "credits_required": 2.0, "subject_codes": ["24"], "flexible": false,
+      "rules": { "proficiency_waiver": true, "ppr_substitutable": true, "middle_school_hs_level_ok": true } },
+
+    { "id": "arts", "label": "Arts", "display_abbrev": "Art", "credits_required": 2.0, "subject_codes": ["05"], "flexible": false,
+      "rules": { "ppr_substitutable_credits": 1.0 },
+      "_note": "Summit art classes are 2.0 credits for a 1-year class (e.g., Animation, Art & Design)." },
+
+    { "id": "health", "label": "Health", "display_abbrev": "Hlth", "credits_required": 0.5, "subject_codes": ["08"], "flexible": false,
+      "_note": "Satisfied by async self-paced tests at Summit; NOT counted against the 6 academic blocks." },
+
+    { "id": "fitness", "label": "Fitness", "display_abbrev": "Fit", "credits_required": 1.5, "subject_codes": ["08"], "flexible": false,
+      "rules": { "waiver_eligible": true, "waiver_increment": 0.5 },
+      "_note": "Earned during Expeditions at Summit; NOT counted against the 6 academic blocks." },
+
+    { "id": "cte", "label": "Career & technical education", "display_abbrev": "CTE", "credits_required": 1.0, "subject_codes": ["22"], "flexible": false,
+      "_note": "APES cross-credits here at Summit when science is already satisfied." },
+
+    { "id": "electives", "label": "Electives", "display_abbrev": "Elec", "credits_required": 4.0, "subject_codes": [], "flexible": true,
+      "_note": "Receives surplus from any over-satisfied bucket. Mentor SDL grants elective credit (WA only)." }
+  ],
+
+  "non_credit_requirements": [
+    { "id": "grad_pathway", "label": "Graduation Pathway", "transcript_field": "GRADUATION PATHWAY",
+      "options": ["State Assessment", "Dual Credit", "AP/IB/Cambridge", "SAT/ACT", "Transition Course", "Performance-based", "Combination", "ASVAB", "CTE Sequence"] },
+    { "id": "hsbp", "label": "High School & Beyond Plan", "transcript_field": "HIGH SCHOOL AND BEYOND PLAN" },
+    { "id": "wa_state_history", "label": "Washington State History", "transcript_field": "WASHINGTON STATE HISTORY",
+      "rules": { "exempt_if_out_of_state_grade_11_12": true, "else_assign_async_test": true } }
+  ],
+
+  "waivers": [
+    { "id": "pe_waiver", "label": "PE/Fitness waiver", "applies_to": "fitness", "increment": 0.5, "stackable": true },
+    { "id": "local_credit_waiver", "label": "Local credit waiver", "max_credits": 2.0, "_note": "Individual circumstances; still surface the real gap toward 24." },
+    { "id": "world_language_proficiency", "label": "World language proficiency", "applies_to": "world_language",
+      "credit_by_level": { "novice_mid": 1, "novice_high": 2, "intermediate_low": 3, "intermediate_mid_plus": 4 },
+      "_note": "OSPI competency-based credits; count as seat-time credits; surplus spills to electives." }
+  ]
+}
